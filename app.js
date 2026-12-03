@@ -84,3 +84,57 @@ pintarFicha("#ficha-principal", "Recibo " + factura.numero, {
     "Precio mensual": factura.precioUnitario + " €",
     "Importe": factura.unidades * factura.precioUnitario + " €"
 });
+
+
+// 1.2. Referencias y copia
+
+// Creamos un alias que apunta a la misma factura
+const alias = factura;
+
+console.log(alias === factura);
+
+// Creamos una copia superficial de la factura
+const copiaSuperficial = { ...factura, numero: "R-2026-0002" };
+
+console.log(copiaSuperficial === factura);
+console.log(copiaSuperficial.cliente === factura.cliente);
+
+// La copia con ... no es suficiente porque los objetos
+// anidados como cliente y socio siguen siendo compartidos.
+
+// Creamos una copia profunda para no modificar la factura original
+const duplicado = structuredClone(factura);
+
+// Cambiamos los datos del recibo duplicado
+duplicado.numero = "R-2026-0002";
+duplicado.fecha = "2027-01-03";
+duplicado.unidades = 1;
+duplicado.cliente.email = "carlos.garcia@example.com";
+
+// Cambiamos la tarifa del socio en el duplicado
+duplicado.socio.tarifa = "mañanas";
+
+// Comprobamos que los objetos anidados son diferentes
+console.log(duplicado.cliente === factura.cliente);
+console.log(duplicado.socio === factura.socio);
+
+// Comprobamos que el email original no ha cambiado
+console.log(factura.cliente.email);
+console.log(duplicado.cliente.email);
+
+// Comprobamos que la tarifa original no ha cambiado
+console.log(factura.socio.tarifa);
+console.log(duplicado.socio.tarifa);
+
+// Mostramos los datos del recibo duplicado
+pintarFicha("#oferta", "Recibo " + duplicado.numero, {
+    "Fecha": duplicado.fecha,
+    "Cliente": duplicado.cliente.nombre,
+    "Email": duplicado.cliente.email,
+    "Número de socio": duplicado.socio.numeroSocio,
+    "Tarifa": duplicado.socio.tarifa,
+    "Concepto": duplicado.concepto,
+    "Meses": duplicado.unidades,
+    "Precio mensual": duplicado.precioUnitario + " €",
+    "Importe": duplicado.unidades * duplicado.precioUnitario + " €"
+});
